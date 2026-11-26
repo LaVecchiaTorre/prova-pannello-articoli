@@ -1,0 +1,46 @@
+media:
+  input: assets/articoli
+  output: /assets/articoli
+content:
+  - name: articoli
+    label: Articoli
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [ title, date, categoria, published ]
+      primary: title
+      sort: [ date, title ]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Titolo
+        type: string
+        required: true
+      - name: date
+        label: Data di pubblicazione
+        type: date
+        required: true
+      - name: categoria
+        label: Categoria
+        type: select
+        options:
+          values: [ Informazione, Eventi, Consigli, Testimonianze, Professionisti, Associazione ]
+      - name: copertina
+        label: Immagine di copertina
+        description: Usa immagini orizzontali, sotto i 500 KB.
+        type: image
+      - name: descrizione
+        label: Descrizione breve
+        description: Compare nell'elenco degli articoli e nelle anteprime sui social.
+        type: text
+      - name: published
+        label: Pubblicato
+        description: Spento = bozza, non compare sul sito.
+        type: boolean
+        default: true
+      - name: body
+        label: Testo dell'articolo
+        type: rich-text
