@@ -1,0 +1,4 @@
+{%- if include.src -%}
+{%- if include.src contains '://' -%}{%- assign cop = include.src -%}{%- else -%}{%- assign cop = include.src | prepend: site.baseurl -%}{%- endif -%}
+style="background-image:url('{{ cop }}')"
+{%- endif -%}

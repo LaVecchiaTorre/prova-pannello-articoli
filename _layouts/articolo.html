@@ -1,0 +1,37 @@
+---
+layout: base
+---
+{%- assign parole = content | strip_html | number_of_words -%}
+{%- assign minuti = parole | divided_by: 200 | plus: 1 -%}
+{%- assign indirizzo = page.url | absolute_url -%}
+{%- assign img_sito = 'src="' | append: site.baseurl | append: '/assets/' -%}
+<section class="section page-top">
+  <div class="wrap">
+    <div class="article">
+      <div class="crumbs"><a href="{{ site.baseurl }}/">Home</a> / <a href="{{ '/articoli/' | relative_url }}">Articoli</a>{% if page.categoria %} / <span>{{ page.categoria }}</span>{% endif %}</div>
+      <div class="article__head">
+        {% if page.categoria %}<span class="eyebrow">{{ page.categoria }}</span>{% endif %}
+        <h1 class="article__title">{{ page.title }}</h1>
+        <div class="meta"><span>{% include data-it.html d=page.date %}</span>{% if page.autore %}<span class="dot"></span><span>di {{ page.autore }}</span>{% endif %}<span class="dot"></span><span>{{ minuti }} min di lettura</span></div>
+        {% if page.descrizione %}<p class="article__lead">{{ page.descrizione }}</p>{% endif %}
+      </div>
+    </div>
+    {% if page.copertina %}<div class="article__cover cover" {% include copertina.html src=page.copertina %}></div>{% endif %}
+    <div class="article prose">
+      {{ content | replace: 'src="/assets/', img_sito }}
+      <div class="share"><b>Condividi</b>
+        <a class="pill" href="https://www.facebook.com/sharer/sharer.php?u={{ indirizzo | cgi_escape }}" target="_blank" rel="noopener">Facebook</a>
+        <a class="pill" href="https://wa.me/?text={{ page.title | append: ' ' | append: indirizzo | cgi_escape }}" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="pill" href="https://www.linkedin.com/sharing/share-offsite/?url={{ indirizzo | cgi_escape }}" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="pill" type="button" data-copy="{{ indirizzo }}">Copia link</button>
+      </div>
+    </div>
+    {%- assign altri = site.posts | where_exp: "p", "p.url != page.url" -%}
+    {% if altri.size > 0 %}
+    <div class="related">
+      <div class="section__head"><span class="eyebrow">Continua a leggere</span><h2 class="section__title" style="font-size:clamp(24px,2.6vw,32px)">Altri articoli</h2></div>
+      <div class="posts">{% for post in altri limit:2 %}{% include card.html post=post %}{% endfor %}</div>
+    </div>
+    {% endif %}
+  </div>
+</section>

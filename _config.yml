@@ -1,0 +1,12 @@
+# Configurazione del sito (Jekyll, compilato da GitHub Pages)
+title: Emetofobia SPOV APS
+description: "Associazione Emetofobia Spov APS: informazione, sensibilizzazione, ascolto e supporto per chi convive con l'emetofobia."
+url: https://lavecchiatorre.github.io
+baseurl: /prova-pannello-articoli   # sul dominio ufficiale diventera' ""
+permalink: /articoli/:title/
+timezone: Europe/Rome
+markdown: kramdown
+exclude: [README.md, .pages.yml]
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: articolo, sezione: articoli }

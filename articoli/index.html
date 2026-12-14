@@ -1,0 +1,70 @@
+---
+layout: base
+title: Articoli
+sezione: articoli
+descrizione: Notizie dall'associazione, consigli pratici, testimonianze e approfondimenti curati insieme ai nostri professionisti.
+permalink: /articoli/
+---
+<section class="section page-top">
+  <div class="wrap">
+    <div class="section__head">
+      <span class="eyebrow">Articoli</span>
+      <h2 class="section__title">Articoli e <span class="soft">approfondimenti</span></h2>
+      <p class="section__sub">{{ page.descrizione }}</p>
+    </div>
+    {%- assign categorie = site.posts | map: "categoria" | compact | uniq -%}
+    {% if site.posts.size > 0 %}
+    {% if categorie.size > 1 %}
+    <div class="filters" role="group" aria-label="Filtra per categoria">
+      <button class="pill is-on" type="button" data-filtro="">Tutti</button>
+      {% for c in categorie %}<button class="pill" type="button" data-filtro="{{ c | escape }}">{{ c }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+    <div class="posts" id="elenco">
+      {% for post in site.posts %}{% include card.html post=post %}
+      {% endfor %}
+    </div>
+    <div class="pager" id="pagine" hidden></div>
+    {% else %}
+    <p class="vuoto">Presto qui i primi articoli.</p>
+    {% endif %}
+  </div>
+</section>
+<script>
+  /* Filtro per categoria e pagine da 9 articoli (il primo della pagina 1 e' in evidenza) */
+  (function () {
+    var PER_PAGINA = 9, filtro = "", pagina = 1;
+    var schede = [].slice.call(document.querySelectorAll("#elenco .post"));
+    var pager = document.getElementById("pagine");
+    var bottoni = [].slice.call(document.querySelectorAll("[data-filtro]"));
+    function mostra() {
+      var lista = schede.filter(function (s) { return !filtro || s.getAttribute("data-categoria") === filtro; });
+      var tot = Math.max(1, Math.ceil(lista.length / PER_PAGINA));
+      if (pagina > tot) pagina = tot;
+      schede.forEach(function (s) { s.hidden = true; s.classList.remove("post--big"); });
+      lista.slice((pagina - 1) * PER_PAGINA, pagina * PER_PAGINA).forEach(function (s, i) {
+        s.hidden = false;
+        if (i === 0 && pagina === 1) s.classList.add("post--big");
+      });
+      pager.innerHTML = "";
+      pager.hidden = tot < 2;
+      for (var n = 1; n <= tot; n++) pager.appendChild(bottone(String(n), n, n === pagina));
+      if (pagina < tot) pager.appendChild(bottone("Successivi →", pagina + 1, false));
+    }
+    function bottone(testo, n, attivo) {
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "pill" + (attivo ? " is-on" : ""); b.textContent = testo;
+      b.addEventListener("click", function () { pagina = n; mostra(); document.getElementById("elenco").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      return b;
+    }
+    bottoni.forEach(function (b) {
+      b.addEventListener("click", function () {
+        filtro = b.getAttribute("data-filtro"); pagina = 1;
+        bottoni.forEach(function (x) { x.classList.toggle("is-on", x === b); });
+        mostra();
+      });
+    });
+    mostra();
+  })();
+</script>

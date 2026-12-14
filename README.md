@@ -1,3 +1,4 @@
-# Prova pannello articoli
+# Anteprima sezione Articoli - Emetofobia SPOV
 
-Repository di prova (privato) per vedere il pannello Pages CMS. Non e' il sito ufficiale.
+Copia di prova del sito con la sezione Articoli. Non e' il sito ufficiale.
+Gli articoli si gestiscono da https://app.pagescms.org

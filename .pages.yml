@@ -28,6 +28,10 @@ content:
         type: select
         options:
           values: [ Informazione, Eventi, Consigli, Testimonianze, Professionisti, Associazione ]
+      - name: autore
+        label: Autore
+        description: Facoltativo. Compare sotto il titolo (es. Giulia Baggioli).
+        type: string
       - name: copertina
         label: Immagine di copertina
         description: Usa immagini orizzontali, sotto i 500 KB.

@@ -1,0 +1,10 @@
+{%- assign p = include.post -%}
+<a class="post" href="{{ p.url | relative_url }}" data-categoria="{{ p.categoria | escape }}">
+  <div class="cover{% unless p.copertina %} cover--vuota{% endunless %}" {% include copertina.html src=p.copertina %}>{% if p.categoria %}<span>{{ p.categoria }}</span>{% endif %}</div>
+  <div class="post__body">
+    <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{% include data-it.html d=p.date %}</time>
+    <h3>{{ p.title }}</h3>
+    {% if p.descrizione %}<p>{{ p.descrizione }}</p>{% endif %}
+    <span class="more">Leggi l'articolo <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+  </div>
+</a>

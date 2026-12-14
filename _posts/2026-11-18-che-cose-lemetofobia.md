@@ -2,6 +2,7 @@
 title: Che cos'è l'emetofobia e perché se ne parla così poco
 date: 2026-11-18
 categoria: Informazione
+autore: Giulia Baggioli
 copertina: /assets/articoli/c1.jpg
 descrizione: Una paura molto più diffusa di quanto si pensi, che può
   condizionare scelte quotidiane, relazioni e lavoro. Facciamo chiarezza.
